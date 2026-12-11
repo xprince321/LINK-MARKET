@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF6B00" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Link Market" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-512.png" />
+  <title>Link Market — Command Center 1M</title>
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #121318;
+      --surface-2: #1A1C24;
+      --border: rgba(255, 255, 255, 0.08);
+      --orange: #FF6B00;
+      --orange-glow: rgba(255, 107, 0, 0.22);
+      --orange-light: #FF8C38;
+      --text: #F4F4F6;
+      --muted: #9CA3AF;
+      --green: #10B981;
+      --red: #EF4444;
+      --amber: #F59E0B;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-top: calc(var(--safe-top) + 64px);
+      padding-bottom: calc(var(--safe-bottom) + 84px);
+      overflow-x: hidden;
+    }
+
+    /* Native App Top Bar */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: calc(var(--safe-top) + 10px) 16px 12px;
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E2029, #111217);
+      border: 1.5px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 0 14px var(--orange-glow);
+    }
+
+    .brand-logo span { color: var(--orange); }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .install-btn {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 99px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 4px 14px var(--orange-glow);
+    }
+
+    .install-btn:active { transform: scale(0.96); }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 16px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-highlight {
+      background: linear-gradient(145deg, rgba(255,107,0,0.14), rgba(18,19,24,0.95));
+      border: 1px solid rgba(255,107,0,0.35);
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 900;
+      margin-top: 4px;
+      color: #fff;
+    }
+
+    .kpi-value.orange { color: var(--orange); }
+    .kpi-value.green { color: var(--green); }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: rgba(255,255,255,0.07);
+      height: 12px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), #FF9E44);
+      border-radius: 99px;
+      transition: width 0.4s ease;
+    }
+
+    .milestones {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .milestone.reached { color: var(--orange); font-weight: 700; }
+
+    /* Form Controls */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--orange); }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-primary:active { transform: scale(0.98); }
+
+    /* Audit Checklist */
+    .audit-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .audit-item.done {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .audit-item.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .badge-crit { background: rgba(239,68,68,0.18); color: #FCA5A5; }
+    .badge-high { background: rgba(245,158,11,0.18); color: #FCD34D; }
+
+    .audit-title { font-size: 13.5px; font-weight: 700; margin-bottom: 3px; }
+    .audit-item.done .audit-title { text-decoration: line-through; color: var(--muted); }
+    .audit-fix { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    /* Roadmap */
+    .phase-card {
+      border-left: 3px solid var(--orange);
+      padding-left: 14px;
+      margin-bottom: 16px;
+    }
+
+    .phase-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--orange);
+      text-transform: uppercase;
+    }
+
+    .phase-title { font-size: 15px; font-weight: 800; margin: 2px 0 6px; }
+    .phase-list { padding-left: 16px; font-size: 12.5px; color: #D1D5DB; line-height: 1.55; }
+
+    /* Sliders */
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--orange);
+      margin: 6px 0 12px;
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      border-color: var(--orange);
+      background: var(--orange-glow);
+      color: var(--orange-light);
+    }
+
+    /* Script Boxes */
+    .script-box {
+      background: #0D0E12;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #E5E7EB;
+      white-space: pre-wrap;
+      margin: 8px 0;
+    }
+
+    .copy-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Native Bottom Tab Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(15, 16, 21, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 8px 6px calc(var(--safe-bottom) + 6px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .nav-item .icon { font-size: 18px; line-height: 1; }
+    .nav-item.active { color: var(--orange); font-weight: 800; }
+
+    /* History table */
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .log-item:last-child { border-bottom: none; }
+
+    /* Modal for Install Instructions */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: var(--surface);
+      border-top: 1px solid var(--orange);
+      border-radius: 22px 22px 0 0;
+      padding: 20px 18px calc(var(--safe-bottom) + 20px);
+      width: 100%;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top App Bar -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo">L<span>M</span></div>
+      <div>
+        <div class="brand-title">Link Market</div>
+        <div class="brand-sub">Command Center • 1M Abonnés</div>
+      </div>
+    </div>
+    <button class="install-btn" id="installTrigger">📲 Installer App</button>
+  </header>
+
+  <main class="container">
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel active">
+      <div class="card card-highlight">
+        <div class="section-title">
+          <span>Objectif : 1 000 000 Abonnés</span>
+          <span id="pctLabel" style="color:var(--orange);font-size:14px;">0.006%</span>
+        </div>
+        <div style="display:flex;align-items:baseline;gap:8px;margin-top:4px;">
+          <span id="heroFollowers" style="font-size:30px;font-weight:900;">60</span>
+          <span style="font-size:13px;color:var(--muted);">/ 1 000 000 abonnés</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="mainProgressBar" style="width: 2%;"></div>
+        </div>
+        <div class="milestones">
+          <span class="milestone reached">60</span>
+          <span class="milestone" id="m-1k">1K</span>
+          <span class="milestone" id="m-10k">10K</span>
+          <span class="milestone" id="m-50k">50K</span>
+          <span class="milestone" id="m-100k">100K</span>
+          <span class="milestone" id="m-500k">500K</span>
+          <span class="milestone" id="m-1m">1M 🏆</span>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Score Santé Page</div>
+          <div class="kpi-value orange" id="healthScoreDisplay">24/100</div>
+          <div class="kpi-sub" id="auditDoneCount">0/12 défauts corrigés</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">ROAS Pub Global</div>
+          <div class="kpi-value green" id="roasDisplay">0.0x</div>
+          <div class="kpi-sub">Retour sur dépense pub</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Budget Pub Cumulé</div>
+          <div class="kpi-value" id="totalSpendDisplay">0 F</div>
+          <div class="kpi-sub">Meta Ads / Boost</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Ventes Générées</div>
+          <div class="kpi-value green" id="totalRevDisplay">0 F</div>
+          <div class="kpi-sub" id="totalOrdersDisplay">0 commandes</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Enregistrer ma progression</div>
+        <div class="section-desc">Mettez à jour vos chiffres chaque semaine pour suivre votre montée vers le million.</div>
+        <div class="form-row">
+          <div>
+            <label>Abonnés actuels</label>
+            <input type="number" id="inFollowers" placeholder="Ex: 250" />
+          </div>
+          <div>
+            <label>Budget Pub (FCFA)</label>
+            <input type="number" id="inSpend" placeholder="Ex: 15000" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Nombre de ventes</label>
+            <input type="number" id="inOrders" placeholder="Ex: 6" />
+          </div>
+          <div>
+            <label>Chiffre d'affaires (FCFA)</label>
+            <input type="number" id="inRevenue" placeholder="Ex: 180000" />
+          </div>
+        </div>
+        <button class="btn-primary" onclick="saveProgress()">💾 Enregistrer le relevé</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>Historique des relevés</span>
+          <button onclick="resetAllData()" style="background:none;border:none;color:var(--red);font-size:11px;cursor:pointer;">Réinitialiser</button>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AUDIT 12 DEFAUTS -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="card">
+        <div class="section-title">
+          <span>Audit Page Facebook (12 Défauts)</span>
+          <span id="auditBadgeScore" style="color:var(--orange);font-size:14px;">24/100</span>
+        </div>
+        <div class="section-desc">Cochez chaque défaut corrigé sur votre page Link Market. Atteignez au moins 80/100 avant d'augmenter vos budgets pub.</div>
+        <div id="auditList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ROADMAP 1M -->
+    <section id="tab-roadmap" class="tab-panel">
+      <div class="card">
+        <div class="section-title">Plan d'attaque : 60 → 1 000 000</div>
+        <div class="section-desc">La feuille de route structurée pour transformer Link Market en machine de vente à Bamako et en Afrique de l'Ouest.</div>
+
+        <div class="phase-card">
+          <div class="phase-tag">Phase 1 • Jours 1 à 30 • Objectif : 5 000 Abonnés</div>
+          <div class="phase-title">Nettoyage, Preuve Sociale & Reels Produits</div>
+          <ul class="phase-list">
+            <li>Corriger les 12 défauts de l'audit (bannière mobile, catégorie E-commerce, lien <code>wa.me/22382125673</code>, statut Ouvert 24h/24).</li>
+            <li>Obtenir vos 20 premiers avis 5 étoiles avec photos réelles de clients livrés à Bamako.</li>
+            <li>Publier 1 Reel vertical de 15–20 sec chaque jour (démonstration casque JBL, enceinte Charge 5, déballage, test son).</li>
+            <li>Lancer vos premières campagnes <strong>Messages WhatsApp</strong> via Meta Ads Manager (5 000 à 10 000 FCFA/jour).</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-tag">Phase 2 • Mois 2 à 3 • Objectif : 50 000 Abonnés</div>
+          <div class="phase-title">Scaling Meta Ads & Influence Locale</div>
+          <ul class="phase-list">
+            <li>Créer des audiences similaires (Lookalike 1%–3%) à partir de vos acheteurs WhatsApp.</li>
+            <li>Collaborer avec 5 à 10 créateurs/influenceurs à Bamako (échange produits + commission par vente avec code promo).</li>
+            <li>Lancer des campagnes hybrides : 70% budget sur Conversion/WhatsApp (rentabilité immédiate) + 30% sur Vues de vidéos virales (abonnés pas chers).</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <div class="phase-tag">Phase 3 • Mois 4 à 6 • Objectif : 250 000 Abonnés</div>
+          <div class="phase-title">Live Shopping & Effet Viral</div>
+          <ul class="phase-list">
+            <li>Organiser 2 <strong>Lives Facebook</strong> par semaine (ventes flash, déballages en direct, offres limitées aux 20 premiers sur WhatsApp).</li>
+            <li>Lancer un grand jeu-concours mensuel ("Tag 3 amis à Bamako + Partage en story pour gagner une JBL Charge 5").</li>
+            <li>Structurer une équipe de 2 closers WhatsApp + livreurs express dédiés sur Bamako.</li>
+          </ul>
+        </div>
+
+        <div class="phase-card" style="margin-bottom:0;">
+          <div class="phase-tag">Phase 4 • Mois 7 à 12 • Objectif : 1 000 000 Abonnés</div>
+          <div class="phase-title">Expansion Régionale & Marque Média</div>
+          <ul class="phase-list">
+            <li>Étendre le ciblage publicitaire aux marchés francophones à fort volume : Côte d'Ivoire, Sénégal, Burkina Faso, Guinée, Togo.</li>
+            <li>Automatiser les réponses WhatsApp (catalogue interactif, suivi de commande) et lancer votre boutique web complète.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SIMULATEUR PUB & ROI -->
+    <section id="tab-sim" class="tab-panel">
+      <div class="card">
+        <div class="section-title">Simulateur Meta Ads & Rentabilité</div>
+        <div class="section-desc">Calculez vos ventes mensuelles et votre croissance abonnés selon votre budget en FCFA.</div>
+
+        <div class="preset-row">
+          <button class="preset-btn active" onclick="applyPreset(5000, 350, 18, 30000, this)">Démarrage<br>5 000 F/j</button>
+          <button class="preset-btn" onclick="applyPreset(15000, 300, 22, 35000, this)">Croissance<br>15 000 F/j</button>
+          <button class="preset-btn" onclick="applyPreset(50000, 280, 25, 40000, this)">Scaling 1M<br>50 000 F/j</button>
+        </div>
+
+        <label>Budget Pub Quotidien : <strong id="lblBudget" style="color:var(--orange);">5 000 FCFA / jour</strong></label>
+        <input type="range" id="slBudget" min="2000" max="100000" step="1000" value="5000" oninput="calcSim()" />
+
+        <label>Coût par Message WhatsApp (CPL) : <strong id="lblCpl" style="color:var(--orange);">350 FCFA</strong></label>
+        <input type="range" id="slCpl" min="150" max="1500" step="25" value="350" oninput="calcSim()" />
+
+        <label>Taux de transformation WhatsApp → Vente : <strong id="lblConv" style="color:var(--orange);">18 %</strong></label>
+        <input type="range" id="slConv" min="5" max="50" step="1" value="18" oninput="calcSim()" />
+
+        <label>Panier Moyen par commande : <strong id="lblAov" style="color:var(--orange);">30 000 FCFA</strong></label>
+        <input type="range" id="slAov" min="5000" max="250000" step="2500" value="30000" oninput="calcSim()" />
+
+        <div class="kpi-grid" style="margin-top:14px;">
+          <div class="kpi-box">
+            <div class="kpi-label">Budget Mensuel (30j)</div>
+            <div class="kpi-value" id="simSpend">150 000 F</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Messages WhatsApp/mois</div>
+            <div class="kpi-value orange" id="simLeads">429</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Ventes Estimées/mois</div>
+            <div class="kpi-value green" id="simSales">77 ventes</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Chiffre d'Affaires/mois</div>
+            <div class="kpi-value green" id="simRev">2 310 000 F</div>
+          </div>
+        </div>
+        <div class="kpi-box" style="text-align:center;">
+          <div class="kpi-label">Multiplicateur ROAS Estimé</div>
+          <div class="kpi-value orange" id="simRoas">15.4x</div>
+          <div class="kpi-sub" id="simFollowersGain">+1 800 à +3 500 nouveaux abonnés qualifiés / mois</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SCRIPTS & TEMPLATES -->
+    <section id="tab-scripts" class="tab-panel">
+      <div class="card">
+        <div class="section-title">1. Nouvelle Bio Facebook Optimisée</div>
+        <div class="script-box" id="scBio">🚀 Link Market Mali | Tech, Audio, Mode & Auto à Bamako
+✅ Produits 100% authentiques & testés avant livraison
+🚚 Livraison express à Bamako (Paiement à la livraison)
+📲 Commandez directement sur WhatsApp : https://wa.me/22382125673</div>
+        <button class="copy-btn" onclick="copyText('scBio', this)">📋 Copier la bio</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">2. Réglage Meta Ads Manager (Remplace "Booster")</div>
+        <div class="script-box" id="scAds">• Objectif de campagne : Interactions -> Applications de messagerie (WhatsApp)
+• Lieu : Bamako (+17 km) — Exclure les personnes de passage
+• Âge : 20 à 48 ans
+• Placements : Fil Facebook, Facebook Reels, Stories Facebook/Instagram
+• Format créatif : Vidéo verticale 9:16 (15s) montrant le produit réel en main + prix clair + appel à l'action "Envoyer un message WhatsApp"</div>
+        <button class="copy-btn" onclick="copyText('scAds', this)">📋 Copier la config pub</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">3. Script Reel Viral Produit (15 secondes)</div>
+        <div class="script-box" id="scReel">[0-3s HOOK VISUEL] Gros plan sur le produit en action (ex: basse de la JBL Charge 5 qui fait vibrer de l'eau) : "Arrêtez d'acheter des copies à Bamako !"
+[3-10s DÉMO] Montrez la boîte scellée, le numéro de série, la qualité des finitions et 2 avantages clés.
+[10-15s OFFRE & CTA] "Disponible immédiatement chez Link Market à 40 000 FCFA avec livraison express aujourd'hui à Bamako. Cliquez sur le bouton WhatsApp en bas maintenant !"</div>
+        <button class="copy-btn" onclick="copyText('scReel', this)">📋 Copier le script Reel</button>
+      </div>
+
+      <div class="card">
+        <div class="section-title">4. Script Closing WhatsApp (Vente Rapide)</div>
+        <div class="script-box" id="scWa">Bonjour ! Bienvenue chez Link Market Mali 🙌
+Merci pour votre intérêt pour [Nom du Produit].
+✅ Prix : [Prix] FCFA (Produit original neuf sous scellé)
+🚚 Livraison express aujourd'hui à Bamako (Paiement à la livraison après vérification).
+Dans quel quartier de Bamako souhaitez-vous être livré et à quelle heure ?</div>
+        <button class="copy-btn" onclick="copyText('scWa', this)">📋 Copier la réponse WhatsApp</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Native Android Bottom Tab Bar -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('dashboard', this)">
+      <span class="icon">📊</span>
+      <span>Pilotage</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('audit', this)">
+      <span class="icon">🛠️</span>
+      <span>Audit (12)</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('roadmap', this)">
+      <span class="icon">🚀</span>
+      <span>Plan 1M</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('sim', this)">
+      <span class="icon">💰</span>
+      <span>Pub & ROI</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('scripts', this)">
+      <span class="icon">⚡</span>
+      <span>Scripts</span>
+    </button>
+  </nav>
+
+  <!-- Install App Modal -->
+  <div class="modal-backdrop" id="installModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="modal-sheet">
+      <div class="section-title">
+        <span>📲 Installer sur Android</span>
+        <button onclick="document.getElementById('installModal').classList.remove('open')" style="background:none;border:none;color:var(--muted);font-size:20px;">✕</button>
+      </div>
+      <p class="section-desc" style="margin-top:8px;">
+        Pour avoir l'icône <strong>Link Market</strong> sur votre écran d'accueil Android en plein écran (sans barre navigateur) :
+      </p>
+      <ol style="padding-left:18px;font-size:13px;line-height:1.65;color:#E5E7EB;margin-bottom:16px;">
+        <li>Ouvrez cette page dans <strong>Google Chrome</strong> sur votre Android.</li>
+        <li>Appuyez sur le menu <strong>⋮</strong> en haut à droite de Chrome.</li>
+        <li>Sélectionnez <strong>« Ajouter à l'écran d'accueil »</strong> ou <strong>« Installer l'application »</strong>.</li>
+        <li>Validez : l'application apparaît sur votre téléphone comme une vraie app native !</li>
+      </ol>
+      <button class="btn-primary" onclick="document.getElementById('installModal').classList.remove('open')">Compris !</button>
+    </div>
+  </div>
+
+  <script>
+    // Register Service Worker for offline Android App capability
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // Native Android Install Prompt handler
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    document.getElementById('installTrigger').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        document.getElementById('installModal').classList.add('open');
+      }
+    });
+
+    // Audit Items Data (based on the 12 issues found on Link Market Facebook page)
+    const AUDIT_ITEMS = [
+      { id: 'a1', crit: true, pts: 8, title: '1. Bannière de couverture coupée sur mobile', fix: 'La photo de profil masque le logo, "Bamako", "E-mail" et "WhatsApp". Refaire la bannière en centrant les éléments clés dans une zone de sécurité.' },
+      { id: 'a2', crit: true, pts: 7, title: '2. Mauvaise catégorie ("Supermarket/convenience store")', fix: 'Changer la catégorie en "Boutique e-commerce" ou "Shopping & Retail" pour que Facebook montre vos posts aux acheteurs en ligne.' },
+      { id: 'a3', crit: true, pts: 8, title: '3. Aucun lien WhatsApp cliquable en haut de la bio', fix: 'Ajouter https://wa.me/22382125673 dès les 2 premières lignes de la bio + activer le bouton d’action WhatsApp.' },
+      { id: 'a4', crit: false, pts: 5, title: '4. Adresse en doublon ("Bamako, Mali, Bamako, Mali, +223")', fix: 'Nettoyer l’adresse dans À propos : "Yirimadjo, Bamako, Mali".' },
+      { id: 'a5', crit: true, pts: 6, title: '5. Statut affiché "Closed now" (Fermé)', fix: 'Passer les horaires de la page sur "Toujours ouvert (24h/24)" pour rassurer les acheteurs qui commandent le soir.' },
+      { id: 'a6', crit: true, pts: 8, title: '6. Zéro avis client ("Not yet rated - 0 reviews")', fix: 'Demander à 15-20 premiers clients ou proches de laisser un avis 5 étoiles avec photo réelle du produit livré.' },
+      { id: 'a7', crit: false, pts: 5, title: '7. Aucune Story à la une ("Highlights" vide)', fix: 'Créer 4 bulles permanentes : Avis Clients, Tech & Audio, Mode, Livraison Bamako.' },
+      { id: 'a8', crit: true, pts: 7, title: '8. 5 mois d’inactivité (Mai à Octobre sans post)', fix: 'Publier 1 Reel + 1 carrousel par jour pendant 30 jours pour relancer le score d’engagement de l’algorithme.' },
+      { id: 'a9', crit: false, pts: 5, title: '9. Mention "AI content" sur les photos produits', fix: 'Éviter les visuels purement IA qui déclenchent le badge "AI content" ; privilégier de vraies vidéos/photos réelles en main.' },
+      { id: 'a10', crit: false, pts: 5, title: '10. Visuels non uniformes et textes rognés', fix: 'Supprimer les étiquettes vertes brutes ("40.000Fcfa") et textes coupés ("520BT") ; utiliser des templates sombres + orange cohérents.' },
+      { id: 'a11', crit: true, pts: 7, title: '11. Dépendance au bouton "Boost post / Boost reel"', fix: 'Arrêter le bouton "Boost" et lancer des campagnes Messages WhatsApp depuis Meta Ads Manager (meilleur ciblage & coût par vente).' },
+      { id: 'a12', crit: false, pts: 5, title: '12. Catalogue multi-produits mélangé sans structure', fix: 'Organiser les produits en albums/collections distincts (Audio & Tech, Mode, Véhicules) et sur WhatsApp Business.' }
+    ];
+
+    const DEFAULT_STATE = {
+      checkedAudit: [],
+      logs: [
+        { date: 'Départ', followers: 60, spend: 0, orders: 0, revenue: 0 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem('lm_cc_state') || 'null') || DEFAULT_STATE;
+
+    function persist() {
+      localStorage.setItem('lm_cc_state', JSON.stringify(state));
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleAudit(id) {
+      const idx = state.checkedAudit.indexOf(id);
+      if (idx >= 0) state.checkedAudit.splice(idx, 1);
+      else state.checkedAudit.push(id);
+      persist();
+      renderAll();
+    }
+
+    function saveProgress() {
+      const f = parseInt(document.getElementById('inFollowers').value, 10);
+      const s = parseInt(document.getElementById('inSpend').value || '0', 10);
+      const o = parseInt(document.getElementById('inOrders').value || '0', 10);
+      const r = parseInt(document.getElementById('inRevenue').value || '0', 10);
+
+      if (isNaN(f) || f < 0) {
+        alert('Veuillez saisir le nombre actuel d’abonnés.');
+        return;
+      }
+
+      const today = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+      state.logs.push({ date: today, followers: f, spend: s, orders: o, revenue: r });
+      persist();
+      renderAll();
+
+      document.getElementById('inFollowers').value = '';
+      document.getElementById('inSpend').value = '';
+      document.getElementById('inOrders').value = '';
+      document.getElementById('inRevenue').value = '';
+    }
+
+    function resetAllData() {
+      if (confirm('Réinitialiser toutes vos données enregistrées ?')) {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        persist();
+        renderAll();
+      }
+    }
+
+    function fmt(n) {
+      return n.toLocaleString('fr-FR');
+    }
+
+    function renderAll() {
+      // Audit list & score (base 24 + sum of pts up to 100)
+      let score = 24;
+      const auditContainer = document.getElementById('auditList');
+      auditContainer.innerHTML = '';
+
+      AUDIT_ITEMS.forEach(item => {
+        const isDone = state.checkedAudit.includes(item.id);
+        if (isDone) score += item.pts;
+
+        const div = document.createElement('div');
+        div.className = 'audit-item' + (isDone ? ' done' : '');
+        div.onclick = () => toggleAudit(item.id);
+        div.innerHTML = `
+          <div class="check-box">${isDone ? '✓' : ''}</div>
+          <div>
+            <span class="badge ${item.crit ? 'badge-crit' : 'badge-high'}">${item.crit ? 'Critique' : 'Important'} • +${item.pts} pts</span>
+            <div class="audit-title">${item.title}</div>
+            <div class="audit-fix">${item.fix}</div>
+          </div>
+        `;
+        auditContainer.appendChild(div);
+      });
+
+      score = Math.min(100, score);
+      document.getElementById('healthScoreDisplay').textContent = score + '/100';
+      document.getElementById('auditBadgeScore').textContent = score + '/100';
+      document.getElementById('auditDoneCount').textContent = `${state.checkedAudit.length}/12 défauts corrigés`;
+
+      // Logs & KPIs
+      const latest = state.logs[state.logs.length - 1] || { followers: 60 };
+      const currentFollowers = latest.followers;
+      const pct = Math.min(100, (currentFollowers / 1000000) * 100);
+      const barWidth = Math.max(2, pct);
+
+      document.getElementById('heroFollowers').textContent = fmt(currentFollowers);
+      document.getElementById('pctLabel').textContent = pct < 1 ? pct.toFixed(3) + '%' : pct.toFixed(1) + '%';
+      document.getElementById('mainProgressBar').style.width = barWidth + '%';
+
+      const milestones = [
+        { id: 'm-1k', val: 1000 },
+        { id: 'm-10k', val: 10000 },
+        { id: 'm-50k', val: 50000 },
+        { id: 'm-100k', val: 100000 },
+        { id: 'm-500k', val: 500000 },
+        { id: 'm-1m', val: 1000000 }
+      ];
+      milestones.forEach(m => {
+        const el = document.getElementById(m.id);
+        if (currentFollowers >= m.val) el.classList.add('reached');
+        else el.classList.remove('reached');
+      });
+
+      let totalSpend = 0, totalOrders = 0, totalRev = 0;
+      const histEl = document.getElementById('historyList');
+      histEl.innerHTML = '';
+
+      [...state.logs].reverse().forEach(l => {
+        totalSpend += l.spend;
+        totalOrders += l.orders;
+        totalRev += l.revenue;
+
+        const row = document.createElement('div');
+        row.className = 'log-item';
+        row.innerHTML = `
+          <div>
+            <strong>${l.date}</strong> • <span style="color:var(--orange);font-weight:700;">${fmt(l.followers)} abonnés</span>
+          </div>
+          <div style="text-align:right;color:var(--muted);">
+            ${l.orders} ventes • <span style="color:var(--green);">${fmt(l.revenue)} F</span>
+          </div>
+        `;
+        histEl.appendChild(row);
+      });
+
+      const roas = totalSpend > 0 ? (totalRev / totalSpend).toFixed(1) : '0.0';
+      document.getElementById('roasDisplay').textContent = roas + 'x';
+      document.getElementById('totalSpendDisplay').textContent = fmt(totalSpend) + ' F';
+      document.getElementById('totalRevDisplay').textContent = fmt(totalRev) + ' F';
+      document.getElementById('totalOrdersDisplay').textContent = fmt(totalOrders) + ' commandes';
+    }
+
+    // Simulator
+    function applyPreset(b, cpl, conv, aov, btn) {
+      document.querySelectorAll('.preset-btn').forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('slBudget').value = b;
+      document.getElementById('slCpl').value = cpl;
+      document.getElementById('slConv').value = conv;
+      document.getElementById('slAov').value = aov;
+      calcSim();
+    }
+
+    function calcSim() {
+      const b = parseInt(document.getElementById('slBudget').value, 10);
+      const cpl = parseInt(document.getElementById('slCpl').value, 10);
+      const conv = parseInt(document.getElementById('slConv').value, 10);
+      const aov = parseInt(document.getElementById('slAov').value, 10);
+
+      document.getElementById('lblBudget').textContent = fmt(b) + ' FCFA / jour';
+      document.getElementById('lblCpl').textContent = fmt(cpl) + ' FCFA';
+      document.getElementById('lblConv').textContent = conv + ' %';
+      document.getElementById('lblAov').textContent = fmt(aov) + ' FCFA';
+
+      const monthlySpend = b * 30;
+      const leads = Math.round(monthlySpend / cpl);
+      const sales = Math.round(leads * (conv / 100));
+      const rev = sales * aov;
+      const roas = monthlySpend > 0 ? (rev / monthlySpend).toFixed(1) : '0.0';
+      const estFollowersLow = Math.round(monthlySpend / 85);
+      const estFollowersHigh = Math.round(monthlySpend / 45);
+
+      document.getElementById('simSpend').textContent = fmt(monthlySpend) + ' F';
+      document.getElementById('simLeads').textContent = fmt(leads);
+      document.getElementById('simSales').textContent = fmt(sales) + ' ventes';
+      document.getElementById('simRev').textContent = fmt(rev) + ' F';
+      document.getElementById('simRoas').textContent = roas + 'x';
+      document.getElementById('simFollowersGain').textContent = `+${fmt(estFollowersLow)} à +${fmt(estFollowersHigh)} nouveaux abonnés qualifiés / mois`;
+    }
+
+    function copyText(elId, btn) {
+      const txt = document.getElementById(elId).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '✅ Copié !';
+        setTimeout(() => btn.textContent = old, 1800);
+      });
+    }
+
+    renderAll();
+    calcSim();
+  </script>
+</body>
+</html>

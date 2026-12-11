@@ -1,0 +1,35 @@
+=================================================================
+LINK MARKET — COMMAND CENTER 1M (APPLICATION ANDROID & KIT APK)
+=================================================================
+
+Ce dossier contient votre application mobile complete (PWA Android +
+fichiers prets pour compilation APK) :
+  - index.html      : L'application mobile complete (Pilotage, Audit 12 defauts,
+                      Plan 1M abonnes, Simulateur Pub FCFA, Scripts Meta Ads/WhatsApp)
+  - manifest.json   : Configuration native Android (plein ecran, theme orange/noir)
+  - sw.js           : Mode hors-ligne (fonctionne meme sans connexion internet)
+  - icon-192.png    : Icone d'application Android (192x192)
+  - icon-512.png    : Icone haute definition pour compilation APK (512x512)
+
+-----------------------------------------------------------------
+OPTION 1 : GENERER LE FICHIER .APK EN 2 MINUTES (SANS CODER)
+-----------------------------------------------------------------
+1. Allez sur https://app.netlify.com/drop (gratuit) ou sur votre GitHub Pages.
+2. Glissez-deposez le dossier decompresse contenant les 5 fichiers ci-dessus.
+   -> Vous obtenez immediatement un lien HTTPS (ex: https://linkmarket-app.netlify.app).
+3. Ouvrez https://www.pwabuilder.com sur votre navigateur.
+4. Collez votre lien HTTPS et cliquez sur "Start".
+5. Cliquez sur "Package for Stores" -> choisissez "Android" -> "Generate Package".
+6. Telechargez le fichier .zip genere : il contient votre fichier .APK signe
+   pret a etre transfere et installe sur votre telephone Android !
+
+-----------------------------------------------------------------
+OPTION 2 : INSTALLATION DIRECTE SUR ANDROID EN 10 SECONDES
+-----------------------------------------------------------------
+1. Ouvrez le lien HTTPS de l'application dans Google Chrome sur votre Android.
+2. Appuyez sur le bouton "Installer App" en haut a droite (ou le menu ":" de Chrome
+   -> "Installer l'application" / "Ajouter a l'ecran d'accueil").
+3. L'icone Link Market s'installe directement dans votre tiroir d'applications
+   Android, s'ouvre en plein ecran sans barre Chrome et sauvegarde vos donnees
+   localement sur le telephone.
+=================================================================
